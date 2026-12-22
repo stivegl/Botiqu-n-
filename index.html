@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Botiquín de emergencias para mi niña preciosa</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--pastel:#F5C6D6;--polvo:#DFA3B5;--crema:#FFF5EB;--rojo:#B94B65;--lav:#DDD1EF;--blanco:#FFFCF8;--tinta:#5b3342;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--tinta);min-height:100vh;background:radial-gradient(var(--pastel) 1.5px,transparent 2px) 0 0/26px 26px,var(--crema);overflow-x:hidden}
+h1,h2{font-family:Gaegu,cursive;color:var(--rojo);text-align:center;line-height:1.15}
+h1{font-size:2.1rem}h2{font-size:1.8rem;margin-bottom:14px}
+svg{display:block;overflow:visible}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.screen{display:none;max-width:520px;margin:auto;min-height:100vh;padding:calc(28px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;z-index:1}
+.screen.on{display:flex;animation:fade .9s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.kit{width:min(78vw,280px)}
+.beat{animation:beat 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes beat{15%{transform:scale(1.13)}30%{transform:scale(1)}}
+#arc,#lid,#candado{transition:transform 1s ease,opacity 1s}
+.abierto #arc{transform:translateY(-12px) rotate(-22deg);transform-origin:135px 180px}
+.abierto #candado{opacity:0;transition-delay:1s}
+.abriendo #lid{transform:translateY(-55px) scaleY(.35);transform-origin:center 80px}
+form{display:flex;gap:10px;width:100%;max-width:320px}
+input{flex:1;min-width:0;border:2px dashed var(--polvo);border-radius:30px;padding:13px 18px;font-size:18px;text-align:center;background:var(--blanco);color:var(--tinta)}
+.btn{background:var(--rojo);color:#fff;border-radius:30px;min-width:56px;min-height:52px;font-size:1.5rem;padding:0 22px;box-shadow:0 5px 0 #8f3349}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f3349}
+.no{animation:no .6s}
+@keyframes no{25%{transform:translateX(-9px)}55%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
+.papel{background:var(--blanco);border:2px solid var(--polvo);border-radius:22px 14px 24px 12px;outline:2px dashed var(--pastel);outline-offset:-9px;padding:28px 22px;box-shadow:0 10px 24px #b94b6526;width:100%}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:1.02rem}
+.caja{width:100%;background:var(--polvo);border:5px solid var(--rojo);border-radius:30px;padding:14px;box-shadow:inset 0 0 0 6px var(--pastel),0 14px 28px #b94b6540}
+.asa{width:110px;height:30px;border:8px solid var(--rojo);border-bottom:0;border-radius:24px 24px 0 0;margin-bottom:-20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px}
+.slot{background:var(--crema);border-radius:18px;padding:14px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:inset 0 3px 8px #b94b6530;font-weight:800;font-size:.84rem;line-height:1.3;text-align:center;transition:transform .4s}
+.slot:last-child:nth-child(odd){grid-column:span 2}
+.sobre{width:112px;height:76px;background:var(--c);border-radius:8px;position:relative;box-shadow:0 5px 10px #5b334233;transform:rotate(var(--r,-3deg))}
+.slot:nth-child(even){--r:3deg}
+.sobre:before{content:"";position:absolute;inset:0;background:#ffffff80;clip-path:polygon(0 0,100% 0,50% 62%)}
+.sobre svg{position:absolute;width:62px;height:44px;left:25px;bottom:3px}
+.elige{transform:translateY(-10px) scale(1.04)}
+#final{margin:12px auto 4px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-weight:800;transition:transform .4s}
+#final .sobre{width:140px;height:90px;border:2px solid var(--pastel)}
+#final .sobre svg{left:39px;bottom:8px}
+#velo{position:fixed;inset:0;background:#3d1f2bb3;z-index:5;display:none;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+#velo.on{display:flex;animation:fade .5s}
+#anim{width:230px;height:150px;position:relative;margin-top:90px}
+#anim i{position:absolute;inset:0;background:var(--c);border-radius:10px}
+#anim .hoja{inset:10px 16px;background:var(--blanco);animation:sale 1.2s .8s ease forwards}
+#anim .frente{clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 40px #ffffff90}
+#anim .tapa{clip-path:polygon(0 0,100% 0,50% 58%);filter:brightness(.94);transform-origin:top;animation:tapa .8s ease forwards}
+@keyframes tapa{to{transform:rotateX(180deg);z-index:0}}
+@keyframes sale{to{transform:translateY(-110px)}}
+#carta{display:none;position:relative;width:100%;max-width:500px;height:100%;flex-direction:column;background:var(--blanco);border:10px solid var(--c);border-radius:24px;overflow:hidden}
+#carta.on{display:flex;animation:despliega 1s ease}
+@keyframes despliega{from{transform:scaleY(.15);opacity:0}}
+#volver{align-self:flex-start;min-width:52px;min-height:48px;font-size:1.8rem;color:var(--rojo)}
+#cuerpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px 36px}
+#carta.especial{border-style:double;border-width:14px;border-color:var(--rojo)}
+.flota{position:fixed;bottom:-30px;color:var(--polvo);pointer-events:none;animation:sube linear forwards;z-index:0}
+.flota.alto{z-index:6}
+@keyframes sube{to{transform:translateY(-108vh) rotate(25deg);opacity:0}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}.slot:last-child:nth-child(odd){grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.flota{display:none}}
+</style>
+</head>
+<body>
+
+<main id="candadoScreen" class="screen">
+<h1>Botiquín de emergencias para mi niña preciosa</h1>
+<div id="kit1"></div>
+<form id="form"><input id="clave" type="password" aria-label="Contraseña" autocomplete="off" autocapitalize="characters"><button class="btn" aria-label="Desbloquear">♥</button></form>
+</main>
+
+<main id="bienvenida" class="screen">
+<div id="kit2"></div>
+<div class="papel"><div class="txt" id="hola"></div></div>
+<button class="btn" id="abrir" aria-label="Abrir botiquín">→</button>
+</main>
+
+<main id="interior" class="screen">
+<h1>Botiquín de emergencias para mi niña preciosa</h1>
+<div class="asa"></div>
+<div class="caja"><div class="grid" id="grid"></div><button id="final" style="--c:#B94B65"></button></div>
+</main>
+
+<div id="velo" role="dialog" aria-modal="true">
+<div id="anim"></div>
+<article id="carta"><button id="volver" aria-label="Volver">←</button><div id="cuerpo"><h2 id="titulo"></h2><div class="txt" id="mensaje"></div></div></article>
+</div>
+
+<template id="t0">Hayy hola mi amor 🥹🥹🙈🙈🤭🫶🏼❤️‍🩹, hoy quise hacerte una cajita de emergencias, por que yo sé que no todos los días son bonitos y que alguno son muy difíciles mi reina, así que aquí te dejo unos mensajitos para esos días, no tienes que abrirlos todo hoy mi niña, pero si queles lo puedes hacer, puedes regresar en cualquier momento aquí, cada vez que lo necesites shii, pero recuerda que ahí voy a estar yo shii, contigo siempre mi vida y que pase lo que pase yo estoy AMANDOTEE TODO EL TIEMPO SHII🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t1">Mi niña preciosa quisiera saber qué cosita te tiene triste ahorita, pero quiero escucharte shii, me puedes contar, pero aquí estoy haciéndote compañía shii, no sé qué haya pasado, pero quiero que sepas que no tienes que estar bien todos los días mi amor shii, también está bien llorar, estar triste y tener dias en donde no tengas mucho ánimos, eso es normal, pero jamás te rindas shii, levántate que tú eres maravillosa shii, no tienes que esconder lo que sientes conmigo tii, yo te acompaño en esos días en los que no todo sale bien, ERES INCREÍBLE Y MARAVILLOSAA SHII, MERECES SONREIR MI CORAZÓN, PIENSA EN TODOS LOS BESITOS QUE NOS HEMOS DADOO Y EN LO MUCHOO QUE TE AMOO SHII, ERES MI VIDAA ENTERAA Y ERES LA MEJORR EN TODO, ERES LA MUJER MASS LINDAA SHII, NO TIENES POR QUÉ ESTAR TRISTE TODO EL TIEMPOO, DIOSITOO TUENE COSITAS LINDAS PALA TI SHII🥹🥹🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t2">Mi vida aquí toy shii, yo también estoy extrañándote mucho, pero aquí estoy en todo momento shii, tu vas conmigo en mi corazoncito mi reina, muero por tenerte en mis brazos, por darte besitos, acostarme en tu pechito, cargarte y decirte lo MUCHOO QUE TE AMOOOL, pero mientras llega ese momento mi princesa, ya te tendré cerquita shii, cuando te vea voy a correr a abrazarte y a besarte toda tu preciosa carita, si se puede vamos a comer algo rico como nos gusta shii, pero aquí estamos shii, aveces pienso en que soy afortunado por tener a alguien quien extraño a los minutos de verla y que me extrañe a mi también, pero siempre habrá un reencuentro shii, siempre volveremos a vernos y a estar pegaditos shii y se que algún día no tendremos que despedirnos amor shii, PEROO TAMBIÉN RECUERDAA QUE EN TODO MOMENTO ESTOY AMANDOTEE CON TODO MI CORAZONCITOOOO SHII, QUE PARA MI SIEMPRE SERÁS SOLO TUU Y QUE YO SOY MUY FELIZZ DE TENERTEE, ERES MUY ESPECIAL PARA MI AMORR🥹🥹🥹🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t3">Mi amor yo sé que aveces tienes demasiadas cositas que hacer y se también que quieres que todo salga súper bien, pero también que recuerdes que mi niña necesita descansar, comer más de algo rico y tener un ratito para ella, no tienes que hacer todo en un mismo día shii, tampoco tienes que exigirte demasiado, sé lo mucho que te esfuerzas por tus cositas amor y créeme que estoy DEMASIADO ORGULLOSO DE TII, también en esos días que tal vez no fueron los mejores shii, recuerda que aquí estoy para apoyarte en lo que se pueda shii o para consentirte un ratito y apapacharte como mi bebita chiquitita que eles, así que cuídate muchito mi princesa shii, TE AMOOO MUCHOOOO, DESCANSA, TOMARTE UN RESPIROO NO ESTÁ MALL SHII, MÁS BIEN TE PUEDEN AYUDAR A PENSAR MEJORE SHII, ERES INCREÍBLE MI VIDAA, TU PUEDES CON TODOO LO QUE DESEES HACER SHII, ESTOYY SEGUROO, CREO Y CONFÍO EN TI SIEMPREE, SOY TU FAN NUMEROO 1 Y 2 Y 3 Y 4 Y 5 HASTA EL INFINITOOO 🥹🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹🙈🙈🙈😌😌</template>
+
+<template id="t4">Hayy mi princesa ojalá pudieras saber lo ORGULLOSO que me siento de ti y no solo cuando haces alguna cosa súper bien y perfecto, me siento ORGULLOSO DE TI, también cuando veo lo mucho que te esfuerzas, cuando intentas hacer algo aunque te cueste y cuando sigues adelante a pesar de que las cosas no siempre salen como debían de salir, tal vez hay días donde tú misma no ves todas esas cositas bonitas que tienes, por que eres muy inteligente y preciosa, pero eso no significa que hayan dejado de existir shii, quiero que recuerdes que eres una niña demasiado inteligente, capaz y maravillosa, que no necesitas demostrarle absolutamente nada a nadie para merecer cositas bonitas, ASÍ QUE SIÉNTETE MUY ORGULLOSAA DE TII MISMA SHII, RECUERDA TODO LO QUE HAS LOGRADOO, LO QUE HAS SUPERADOOO SHII, CREE EN TI MISMA SIEMPREE, POR QUE MI FATII ES UNA MUJER FUERTE Y VALIENTE QUE PUEDE HACER DE TODOO🥹🥹🥹❤️‍🩹❤️‍🩹😌😌😌🫶🏼</template>
+
+<template id="t5">Mi niña preciosa aún estás depeta????? 😭😭😭🙈🙈🤭, como quisiera poder estar acostadito ahí contigo ahorita, abrazarte de cucharita, hacerte piojito, darte besitos en tu frentecita y quedarme contigo hasta que te quedes súper mimidita, algun dia eso pasará shii, podré darte las buenas noches con un besito y no solo con un mensajito, pero mientras llega ese día quiero que recuerdes que hay un niño que desea que su princesa descanse muy bien, que sueñe súper  lindo y que mañana despierte con una gran sonrisa, que AMO tu sonrisa preciosa y espero que puedas dejar tus preocupaciones por un ratito mi amor shii, relájate, afloja tu cuerpecito, lee algún cuanto que te he escrito y poco a poco shii, aveces es difícil quedarse mimido, pero se que vas a mimis y depetate hasta la hora que quelas mañana o mas tardecito será un nuevo día shii, pero ahorita mi chiquita tiene que descansar shii, ve cerrando tus ojitos despacio shii y tii no pueyes aún, me llamas, me depetas y te hago compañía sin problema shii, pero aunque esté mimido ahí estoy para ti shii, aunque haga mimi yo no dejo de AMARTEE CON TODAA MI ALMAAA🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹🫶🏼, DULCESS SUEÑOSSS MI REINA, DIOSITOO Y YO ESTAMOS CONTIGO SHII, TODAS LAS NOCHECITASS, ERES MI VIDAA ENTERAA SHII, MI TODOO Y MI UNIVERSOOOO 🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t6">Amor de mi vida no se cuantas veces te he dicho lo MUCHOO QUE TE AMOO, pero de seguro todavía me hacen falta muchísimas más, así que quiero que jamás olvides que no tienes que hacer algo para que yo TE AMEEE shii, a mi me encanta tenerte en mi vida, me encanta escucharte, verte haciendo cualquier cosita, conocer cada vez más de ti y poder compartir contigo todos los días mi princesa, también quiero que sepas que TE AMOO en tus días buenos y en los malos también shii, quiero que tengas la confianza de ser tú misma conmigo, por que de esa niña tan maravillosa es de quien estoy tan enamorado, y espero poder seguir demostrándote durante muchísimos años lo afortunado que me siento de poder llamarte MI NOVIAA HERMOSAA, LA MUJER DE MIS SUEÑOSS Y MI VIDAA, POR QUE TE AMOOO Y MI AMOR POR TI NO TIENE LIMITESS SHII, AMOO AMARTEE Y YO SIEMPRE TE ELEGIRÉ A TII🥹🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t7">Mi amor no se que habrá pasado, pero tal vez no todo salió bien, pero quiero que recuerdes que un momento complicado no borra todas las cositas bonitas que hemos vivido, tampoco quiero que dejemos de hablar, podemos hablar de esto y siempre buscar una solución juntos shii, quiero que podamos escucharnos, entendernos y aprender de todo shii, sé que también habrá cosas que tendré que mejorar y quiero que sepas que lo haré sin problemas shii, por que me importa muchísimo cómo se siente mi niña conmigo, espero que siempre podamos encontrar la manera de solucionar nuestras cositas con mucho amor y respeto, QUE JAMÁS OLVIDEMLS LO LINDOO QUE TENEMOS Y LO PRECIOSO QUE NOS LA PASAMOS JUNTOSS, YO SIEMPRE ESTARÉ CONTIGO SIN IMPORTAR QUE SHII, SIEMPRE BUSCARÉ LA MANERA DE MEJORAR Y DE ESFORZARME POR TI TODOS LOS DIASS, UN MAL MOMENTO JAMÁS ME HARA DEJARTE DE AMARR, MÁS BIEN CADA DÍA TE AMOO MASS, SIN IMPORTAR QUE HAYA PASADOO🥹🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t8">Hayy mi amor espero que estés leyendo esta cartita muchas veces por que eso significa que mi niña está feliz y si riendo como me guta, no sé qué cosita te hizo feliz hoy, pero espero que puedas disfrutarla un montón, también espero que me la cuentes por que me encanta escucharte hablar emocionada de las cosas que te hacen feliz, yo voy a celebrar tus logros grandísimos, tus logros pequeñitos y hasta esas cosas que tal vez para otras personas no sean tan importantes, si es por algo que pasó quiero que me la cuentes con mucho detalle, si es por algo que te compraste quiero que la disfrutes mucho y que me la enseñes también, pero deseo que la vida te regale muchísimas razones para sonreír mi princesa, muchas más de las que te puede imaginar y ahí estaré para acompañarte shii, SE MUYYY FELIZZZ AMORR DE MI VIDAA, SONRIEE MUCHOO QUE TIENES LA SONRISAA MÁS HERMOSA DE TODO EL UNIVERSO, A TU HOMBRE LE ENCANTAA VERTEE FELIZZ🥹🥹🥹❤️‍🩹❤️‍🩹🙈🙈🫶🏼🫶🏼🤭🤭</template>
+
+<template id="t9">Mi princesa bella 🥹🥹❤️‍🩹, no sé qué cositas estén. pero quiero que sepas que no tienes que resolver todo ahorita shii, tampoco tienes que tener una respuesta para todo, puedes tomarte tu tiempo mi reina, respirar despacito y hacer las cositas poquito a poquito shii, yo se amor que tal vez hay momentos donde ni tú misma entiendes muy bien lo que estás sintiendo y se que te me preocupas mi vida, pero no tienes que explicarme con mucho detalle lo que pasa para que yo quiera escucharte y acompañarte, si necesitas llorar puedes hacerlo, si necesitas contarme todas las cositas que pasan por tu cabecita quiero escucharlas y si solo necesitas compañía hablar de nada, tambien aquí toy shii, quisiera poder hacer que todas las cositas que te preocupan se vayan, pero no siempre podré hacerlo, tal vez ni te ha las palabras correctas siempre mi amor, pero siempre estoy aquí para a consolarte shii, para mi no eres una carga shii, tampoco me molestas, en ningún momento pienses eso shii, estoy para lo que necesites mi vida, no te guardes naya shii, estoy para ti, también quiero recordarte que no tienes que tener toda tu vida resuelta, hay cositas que podrás solucionar mañana, otras que necesitarán un poquito más de tiempo y otras en las que está bien pedir ayuda shii, no seas tan durita contigo misma mi amor shii, quiero que te trates con muchísimo amor y cariño shii, por que tú mereces todo eso amor, te daré miles de abrazos y de besitos shii, pero respira despacio, siéntate o camina tantito, relájate shii, toma agüita y shii puedes come algo rico shii, poquito a poquito tu cabecita va a estar más tranquila shii y tu corazoncito se sentirá mejor, no importa si te toma un ratito o mucho tiempo mi amor, no tiene que ser rápido, sólo quiero que te cuides mucho y recuerdes que mereces sentirte bien, estar tranquilita y disfrutar de la vida, lo que sientes ahorita no es para siempre, se que se irá, se que tú puedes shi, TE AMOOOO MUCHOTEEE AMORRR, PARA MI ERESS SUPERR IMPORTANTEE, ERES DEMASIADO ESPECIALL SHII, NO TIENES POR QUR PASAR POR TODO SOLITAA, YO ESTOYY CONTIGOO, EL SOLECITO SIEMPRE SALE DESPUÉS DE LA OBSCURIDAD SHII, HAY MUCHAS COSITAS LINDAS PARA TI AMOR SHII🥹🥹🥹🥹❤️‍🩹❤️‍🩹❤️‍🩹</template>
+
+<template id="t10">Y si algún día ninguna de estas cartitas es suficiente mi amor, recuerda que también puedes buscar a tu hombrecito shii, escribirle o llamarlo, por que de seguro estará demasiado feliz de escucharte, de abrazarte, de llenarte de besitos o solo de acompañarte un ratito, quiero que esta cajita te recuerde que mi amor no es solo para tus días bonitos, que también está ahí en los días en los que más lo necesites y aunque seguramente no siempre tendré las palabras correctas o sabré qué hacer, quiero seguir aprendiendo a acompañar y a amar muy bonito a mi niña, esta cajita no tiene fecha de vencimiento mi princesa, puedes regresar a ella todas las veces que quieras shii 🙈🙈🤭, TE AMOOOO TE AMOOOOOO MUCHISISISISISISIMOOOO AMOR DE MI VIDAAA ❤️‍🩹❤️‍🩹🥹🥹🥹🫶🏼.</template>
+
+<script>
+const $=id=>document.getElementById(id);
+const txt=i=>$('t'+i).content.textContent;
+
+/* ---------- dibujos ---------- */
+const heart=(x,y,s,f='#B94B65')=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${f}" d="M0 8C-14-2-10-14-4-12Q0-11 0-7Q0-11 4-12C10-14 14-2 0 8Z"/>`;
+const star=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="#f3b94f" d="M0-9L2.5-3 9-3 4 1.5 6 8 0 4-6 8-4 1.5-9-3-2.5-3Z"/>`;
+const bear=(x,y)=>`<g transform="translate(${x} ${y})" fill="#c99573"><circle cx="-9" cy="-10" r="5"/><circle cx="9" cy="-10" r="5"/><circle r="13"/><ellipse cy="20" rx="11" ry="10"/><ellipse cy="4" rx="6" ry="5" fill="#fbe5d3"/><g fill="#5b3342"><circle cx="-5" cy="-3" r="1.6"/><circle cx="5" cy="-3" r="1.6"/><circle cy="2" r="2"/></g></g>`;
+const cloud='<path fill="#fff" d="M12 34q-12 0-8-11 3-7 10-5 3-14 18-11 9 2 9 12 13-1 12 8-1 7-10 7Z"/>';
+const flower=[0,72,144,216,288].map(a=>`<ellipse cx="31" cy="11" rx="7" ry="10" fill="#fff" transform="rotate(${a} 31 22)"/>`).join('')+'<circle cx="31" cy="22" r="6" fill="#f3b94f"/>';
+const moon='<path fill="#fff3c4" d="M30 4a19 19 0 1 0 16 29A16 16 0 0 1 30 4Z"/>'+star(48,10,.8)+star(8,14,.6);
+const mirror='<ellipse cx="31" cy="17" rx="13" ry="16" fill="#eaf8ff" stroke="#b98a3e" stroke-width="3"/><path d="M31 33v11" stroke="#b98a3e" stroke-width="5"/>'+star(7,12,.8)+star(55,30,.9);
+const curita=heart(20,22,1.5)+'<g transform="rotate(-35 40 24)"><rect x="25" y="18" width="32" height="13" rx="6" fill="#efc29b"/><rect x="36" y="18" width="10" height="13" fill="#dca87e"/></g>';
+const sun='<circle cx="31" cy="22" r="14" fill="#ffd35c"/><path stroke="#f3a93c" stroke-width="3" stroke-linecap="round" d="M31 1v3M31 40v3M10 22h3M49 22h3M16 7l3 3M43 34l3 3M16 37l3-3M43 10l3-3"/><path fill="none" stroke="#5b3342" stroke-width="2" d="M25 26q6 6 12 0M24 19q2-3 4 0M34 19q2-3 4 0"/>';
+
+/* nombre del sobre, título de la carta, color, dibujo */
+const cartas=[
+['Para cuando estés triste','Para cuando estés triste 🥺','#bfdcf2',cloud+heart(31,26,.8)],
+['Para cuando me extrañes','Para cuando me extrañes 🥹','#F5C6D6',bear(20,15)+bear(43,15)+heart(31,4,.6)],
+['Para cuando estés estresadita','Para cuando estés estresada ❤️‍🩹','#cbe8c4',flower],
+['Para cuando dudes de ti misma','Para cuando dudes de ti misma 🥹','#DDD1EF',mirror],
+['Para cuando no puedas hacer mimi','Para cuando no puedas hacer mimi 💘','#bcc3ee',moon],
+['Para cuando necesites sentirte amada','Para cuando necesites sentirte amada 💗','#ea8fab',heart(31,22,1.5,'#fff')+heart(9,12,.7)+heart(53,32,.8)],
+['Para cuando tengamos un día complicado','Para cuando tengamos un día complicado 🫶🏼','#f7e3c6',curita],
+['Para cuando estés muy feliz','Para cuando estés muy feliz ❤️‍🩹','#ffe9a0',sun],
+['Para cuando te dé ansiedad','Para cuando te dé ansiedad ❤️‍🩹','#c3ecdd',bear(31,14)+heart(31,32,1.1)]
+];
+const dib=s=>`<svg viewBox="0 0 62 44" aria-hidden="true">${s}</svg>`;
+
+const kit=candado=>`<svg class="kit" viewBox="0 0 240 200" aria-hidden="true">
+<path d="M85 55V38q0-14 14-14h42q14 0 14 14v17" fill="none" stroke="#B94B65" stroke-width="10"/>
+<rect x="20" y="70" width="200" height="120" rx="24" fill="#DFA3B5"/>
+<rect x="42" y="90" width="156" height="35" rx="10" fill="#FFF5EB"/>
+<g id="lid"><rect x="20" y="52" width="200" height="138" rx="26" fill="#F5C6D6" stroke="#B94B65" stroke-width="4"/>
+<circle cx="120" cy="103" r="34" fill="#FFFCF8"/><g class="beat">${heart(120,105,2.4)}</g>
+${star(48,78)}${star(192,165,.8)}${heart(195,80,.8,'#FFFCF8')}${heart(46,168,.8,'#FFFCF8')}</g>
+${candado?'<g id="candado"><path id="arc" d="M105 163v-11a15 15 0 0 1 30 0v11" fill="none" stroke="#b98a3e" stroke-width="6"/><rect x="96" y="162" width="48" height="34" rx="9" fill="#f3c76b"/><circle cx="120" cy="178" r="5" fill="#5b3342"/></g>':''}</svg>`;
+
+/* ---------- armar la página ---------- */
+$('kit1').innerHTML=kit(true);$('kit2').innerHTML=kit(false);
+$('hola').textContent=txt(0);
+cartas.forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.className='slot';
+  b.innerHTML=`<span class="sobre" style="--c:${c[2]}">${dib(c[3])}</span>${c[0]}`;
+  b.onclick=()=>abrirCarta(b,c[1],c[2],txt(i+1),i===8?'calma':'');
+  $('grid').appendChild(b);
+});
+$('final').innerHTML=`<span class="sobre" style="--c:#cf6a84">${dib(heart(31,26,1.3,'#fff')+'<path fill="#F5C6D6" d="M31 6L14-3v18ZM31 6L48-3v18Z"/><circle cx="31" cy="6" r="4" fill="#fff"/>')}</span>Mensaje final`;
+$('final').onclick=e=>abrirCarta(e.currentTarget,'Mensaje final','#B94B65',txt(10),'especial');
+
+/* ---------- navegación ---------- */
+function ver(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  scrollTo(0,0);
+}
+function corazon(alto){
+  const h=document.createElement('span');
+  h.className='flota'+(alto?' alto':'');h.textContent='♥';
+  h.style.left=Math.random()*95+'vw';
+  h.style.fontSize=12+Math.random()*16+'px';
+  h.style.animationDuration=7+Math.random()*6+'s';
+  h.onanimationend=()=>h.remove();
+  document.body.appendChild(h);
+}
+setInterval(()=>{if(!document.hidden&&!$('velo').classList.contains('on'))corazon()},1800);
+
+let entrando=false;
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if(entrando)return;
+  if($('clave').value.trim().toUpperCase()!==atob('VEVBTU8=')){
+    $('form').classList.remove('no');void $('form').offsetWidth;$('form').classList.add('no');
+    $('clave').value='';return;
+  }
+  entrando=true;$('clave').blur();
+  try{localStorage.setItem('botiquin','abierto')}catch(_){}
+  $('kit1').classList.add('abierto');
+  for(let i=0;i<10;i++)setTimeout(corazon,i*150);
+  setTimeout(()=>ver('bienvenida'),2200);
+};
+$('abrir').onclick=()=>{
+  $('kit2').classList.add('abriendo');
+  setTimeout(()=>{ver('interior');$('kit2').classList.remove('abriendo')},1300);
+};
+
+let timers=[],lluvia,origen;
+function abrirCarta(btn,titulo,color,texto,tipo){
+  if($('velo').classList.contains('on'))return;
+  origen=btn;btn.classList.add('elige');
+  timers.push(setTimeout(()=>{
+    $('velo').classList.add('on');
+    document.body.style.overflow='hidden';
+    $('anim').style.cssText=`--c:${color}`;
+    $('anim').innerHTML='<i></i><i class="hoja"></i><i class="frente"></i><i class="tapa"></i>';
+  },400));
+  timers.push(setTimeout(()=>{
+    $('anim').innerHTML='';$('anim').style.display='none';
+    $('carta').style.setProperty('--c',color);
+    $('carta').className='on '+tipo;
+    $('titulo').textContent=titulo;
+    $('mensaje').textContent=texto;
+    $('cuerpo').scrollTop=0;
+    $('volver').focus({preventScroll:true});
+    if(tipo!=='calma')for(let i=0;i<6;i++)corazon(true);
+    if(tipo==='especial')lluvia=setInterval(()=>corazon(true),900);
+  },2600));
+}
+function cerrar(){
+  timers.forEach(clearTimeout);timers=[];clearInterval(lluvia);
+  document.querySelectorAll('.flota.alto').forEach(h=>h.remove());
+  $('velo').classList.remove('on');$('carta').className='';$('anim').innerHTML='';
+  document.body.style.overflow='';
+  if(origen){origen.classList.remove('elige');origen.focus({preventScroll:true})}
+}
+$('volver').onclick=cerrar;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+
+let guardado=false;
+try{guardado=localStorage.getItem('botiquin')==='abierto'}catch(_){}
+ver(guardado?'interior':'candadoScreen');
+</script>
+</body>
+</html>
